@@ -67,7 +67,19 @@ function equipe(interaction) {
     process.env.MIDDLEMAN_ROLE_ID
   );
 }
+client.on("presenceUpdate", (oldPresence, newPresence) => {
+  if (newPresence.userId !== MEU_ID) return;
 
+  const status = newPresence.status;
+
+  if (status === "offline") {
+    sistemaLigado = false;
+    console.log("Dono offline: atendimentos pausados.");
+  } else {
+    sistemaLigado = true;
+    console.log("Dono online: atendimentos liberados.");
+  }
+});
 client.on("interactionCreate", async interaction => {
   if (interaction.isChatInputCommand()) {
     if (interaction.commandName === "ligar") {
