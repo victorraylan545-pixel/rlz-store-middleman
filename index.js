@@ -19,10 +19,15 @@ const {
 } = require("discord.js");
 
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds]
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildPresences
+  ]
 });
 
 let sistemaLigado = true;
+
+const MEU_ID = "1569741220467572927";
 
 const comandos = [
   new SlashCommandBuilder()
